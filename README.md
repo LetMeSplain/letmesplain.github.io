@@ -3,9 +3,9 @@
 The Splain website — marketing + documentation. Hand-rolled static site, no framework.
 
 **The site demonstrates the product by being it:** the dot in the corner, the page
-tour, and the theme-switching hero demo all run Splain's real free-tier playback
-bundle (`src/vendor/`), mounted through the standalone adapter with real guide
-payloads. The pro bundle never ships here.
+tour, the hero's stage app, and the theme-switching demo all run Splain's real
+free-tier playback bundle (`src/vendor/`), mounted through the standalone adapter
+with real guide payloads. The pro bundle never ships here.
 
 ## Layout
 
@@ -25,5 +25,5 @@ npm run check        # build + the Playwright checks (Chromium & WebKit) in test
 ```
 
 Content rules live in the package repo (`docs/website-brief.md`): the identity
-tokens, the motion budget (reduced-motion honored, no idle drift), and the
-honest-claims constraints every page must respect.
+tokens, the motion rules (reduced motion honored; motion reacts to scrolling and
+never sets the pace), and the honest-claims constraints every page must respect.
