@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test';
-import { rootVar, skipIntro } from './helpers.js';
+import { changes, rootVar, sampleRootVar, skipIntro } from './helpers.js';
 
 const SITE = '240, 164, 65';
 const TOUR = 'Take the tour — on this page';
@@ -19,8 +19,9 @@ test.describe('the theme demo, idle', () => {
     test('a theme click stops the cycling for good', async ({ page }) => {
         await page.locator('.demo-shell').scrollIntoViewIfNeeded();
         await page.getByRole('button', { name: 'Logistics' }).click();
-        await page.waitForTimeout(8000);
-        expect(await rootVar(page, '--primary-500')).toBe('239, 68, 68');
+        // Read all through the wait: a cycle that moved on and came back round to
+        // Logistics would pass a single look at the end.
+        expect(changes(await sampleRootVar(page, '--primary-500', 8000))).toEqual(['239, 68, 68']);
     });
 
     test('waits while a guide is playing', async ({ page }) => {

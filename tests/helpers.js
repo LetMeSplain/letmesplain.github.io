@@ -58,6 +58,28 @@ export async function rootVar(page, name) {
     return page.evaluate((property) => getComputedStyle(document.documentElement).getPropertyValue(property).trim(), name);
 }
 
+/** A custom property on :root, read every `every` ms for `ms` inside the page or frame
+    itself (no round trips between readings). Every reading, in order — so a value that
+    changes and changes back is still caught. */
+export async function sampleRootVar(target, name, ms, every = 250) {
+    return target.evaluate(([property, duration, interval]) => new Promise((resolve) => {
+        const readings = [];
+        const read = () => readings.push(getComputedStyle(document.documentElement).getPropertyValue(property).trim());
+        const started = performance.now();
+        read();
+        const timer = setInterval(() => {
+            read();
+            if (performance.now() - started >= duration) {
+                clearInterval(timer);
+                resolve(readings);
+            }
+        }, interval);
+    }), [name, ms, every]);
+}
+
+/** Consecutive repeats collapsed: the sequence of values a sampled property went through. */
+export const changes = (readings) => readings.filter((value, i) => i === 0 || value !== readings[i - 1]);
+
 /** Whether <html> carries `name` right now — no auto-retry, so "absent" means absent. */
 export async function hasClass(page, name) {
     return page.evaluate((className) => document.documentElement.classList.contains(className), name);
