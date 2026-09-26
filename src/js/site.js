@@ -25,8 +25,44 @@
     // The site's own identity is a theme like any other — the field manual.
     applyTheme('site');
 
+    // ── Idle cycling (spec §4.3): until someone touches a theme, the demo changes
+    // clothes on its own while it's in view — never during a guide, never under
+    // reduced motion. Leaving the section puts the page back in its own clothes.
+    const IDLE_THEMES = ['saas', 'logistics', 'fintech'];
+    const demoShell = document.querySelector('.demo-shell');
+    const guideRunning = () => document.body.classList.contains('driver-active');
+    let idleTimer = null;
+    let idleIndex = -1;
+    let touched = false;
+
+    function stopIdle() {
+        touched = true;
+        clearInterval(idleTimer);
+        idleTimer = null;
+    }
+
+    if (demoShell && document.documentElement.classList.contains('motion-ready') && 'IntersectionObserver' in window) {
+        new IntersectionObserver(([entry]) => {
+            if (touched) return;
+            if (entry.isIntersecting && idleTimer === null) {
+                idleTimer = setInterval(() => {
+                    if (document.hidden || guideRunning()) return;
+                    idleIndex = (idleIndex + 1) % IDLE_THEMES.length;
+                    applyTheme(IDLE_THEMES[idleIndex]);
+                }, 3500);
+            } else if (!entry.isIntersecting && idleTimer !== null) {
+                clearInterval(idleTimer);
+                idleTimer = null;
+                if (!guideRunning()) applyTheme('site');
+            }
+        }, { threshold: 0.3 }).observe(demoShell);
+    }
+
     document.querySelectorAll('.theme-btn').forEach((button) => {
-        button.addEventListener('click', () => applyTheme(button.dataset.theme));
+        button.addEventListener('click', () => {
+            stopIdle();
+            applyTheme(button.dataset.theme);
+        });
     });
 
     // ── The guides: real payloads for the real engine ─────────────────────
@@ -82,6 +118,7 @@
 
     const demoButton = document.querySelector('[data-demo-start]');
     demoButton?.addEventListener('click', () => {
+        stopIdle();
         const active = document.querySelector('.theme-btn[aria-pressed="true"]');
         applyTheme(active?.dataset.theme ?? 'saas');   // demo wears the chosen host
         document.querySelector('[data-splain="demo-app"]')?.scrollIntoView({ block: 'center' });
