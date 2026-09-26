@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<!-- Same reason as the site pages: this page manages its own light/dark surfaces. -->
+<meta name="color-scheme" content="light dark">
+<title>Splain — the stage app</title>
+<link rel="stylesheet" href="vendor/splain.css">
+<link rel="stylesheet" href="css/site.css">
+<script src="js/themes.js"></script>
+<script>
+    /* The hero's stage app: a sample host the real engine plays a guide on, framed by
+       index.html. The frame is decorative and inert, so nothing in here may take focus
+       or scroll the page around it — whatever the engine asks for. */
+    HTMLElement.prototype.focus = function () {};
+    Element.prototype.scrollIntoView = function () {};
+    SiteThemes.apply('saas');
+</script>
+<style>
+    html, body { margin: 0; width: 1040px; height: 440px; overflow: hidden; }
+    body { background: rgb(var(--demo-bg)); color: rgb(var(--demo-ink)); font: 400 14px/1.45 var(--sans); }
+    /* The page around this frame has the real dot; the stage app shows none of its own. */
+    [data-splain-playback] { display: none !important; }
+
+    .app { display: grid; grid-template-columns: 196px 1fr; height: 440px; }
+    .app-side { background: rgb(var(--demo-panel)); border-right: 1px solid rgba(var(--demo-ink), 0.1); padding: 22px 0; }
+    .app-brand { display: block; padding: 0 22px 20px; font-weight: 700; font-size: 16px; }
+    .app-brand .dot-i { color: rgb(var(--primary-600)); }
+    .app-nav span { display: block; padding: 8px 22px; font-size: 13.5px; color: rgba(var(--demo-ink), 0.66); }
+    .app-nav .on { color: rgb(var(--demo-accent-ink)); background: rgba(var(--primary-600), 0.09); box-shadow: inset -2px 0 0 rgb(var(--primary-600)); }
+    .app-main { padding: 22px 28px; min-width: 0; }
+    .app-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; }
+    .app-head h1 { margin: 0; font: 650 20px/1.2 var(--sans); letter-spacing: -0.01em; }
+    .app-actions { display: flex; gap: 10px; }
+    .app-btn { font: 600 13px/1 var(--sans); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(var(--demo-ink), 0.14); background: rgb(var(--demo-panel)); color: rgb(var(--demo-ink)); }
+    .app-btn-primary { background: rgb(var(--primary-600)); border-color: rgb(var(--primary-600)); color: rgb(var(--demo-btn-ink)); }
+    .app-table { width: 100%; border-collapse: separate; border-spacing: 0; background: rgb(var(--demo-panel)); border: 1px solid rgba(var(--demo-ink), 0.1); border-radius: 10px; overflow: hidden; font-size: 13px; }
+    .app-table th { text-align: left; font-weight: 600; font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: rgba(var(--demo-ink), 0.6); padding: 10px 14px; border-bottom: 1px solid rgba(var(--demo-ink), 0.1); }
+    .app-table td { padding: 10px 14px; border-bottom: 1px solid rgba(var(--demo-ink), 0.06); }
+    .app-table tr:last-child td { border-bottom: 0; }
+</style>
+</head>
+<body>
+
+<div class="app">
+    <aside class="app-side">
+        <span class="app-brand" data-demo-brand>Northwind<span class="dot-i">.</span></span>
+        <nav class="app-nav" aria-label="Sample app sections">
+            <span class="on">Orders</span>
+            <span>Customers</span>
+            <span>Products</span>
+            <span>Reports</span>
+        </nav>
+    </aside>
+    <main class="app-main">
+        <header class="app-head">
+            <h1>Orders</h1>
+            <div class="app-actions">
+                <span class="app-btn">Export</span>
+                <span class="app-btn app-btn-primary" data-splain="new-order">New order</span>
+            </div>
+        </header>
+        <table class="app-table">
+            <thead>
+                <tr><th>Order</th><th>Customer</th><th>Status</th><th>Total</th></tr>
+            </thead>
+            <tbody>
+                <tr><td>#1042</td><td>Hartwell &amp; Co</td><td><span class="pill">New</span></td><td>$1,240</td></tr>
+                <tr><td>#1041</td><td>Juniper Labs</td><td><span class="pill">Paid</span></td><td>$86</td></tr>
+                <tr><td>#1040</td><td>Oakline Studio</td><td><span class="pill">On hold</span></td><td>$412</td></tr>
+                <tr><td>#1039</td><td>Merrow Freight</td><td><span class="pill">Paid</span></td><td>$3,090</td></tr>
+                <tr><td>#1038</td><td>Pell &amp; Tamsin</td><td><span class="pill">New</span></td><td>$154</td></tr>
+                <tr><td>#1037</td><td>Fenwick Supply</td><td><span class="pill">Paid</span></td><td>$728</td></tr>
+            </tbody>
+        </table>
+    </main>
+</div>
+
+<script src="vendor/splain.js"></script>
+<script src="vendor/standalone.js"></script>
+<script>
+(() => {
+    'use strict';
+
+    // One real guide, one step: the still frame of the product the hero holds on.
+    const GUIDE = {
+        slug: 'start-a-new-order', title: 'Start a new order', genre: 'walkthrough', version: 1,
+        steps: [
+            { key: 'new', kind: 'instruction', playback: 'direct', title: 'Start a new order',
+              instruction: 'Press New order; the form opens right here.',
+              selector: '[data-splain="new-order"]', popover_side: 'bottom' },
+        ],
+    };
+
+    SplainStandalone.mount({ progress: { enabled: false }, ui: SiteThemes.UI, guides: [GUIDE] });
+
+    let playing = false;
+
+    // The parent page (js/hero.js) drives the stage through this.
+    window.heroDemo = {
+        play() {
+            if (playing) return;
+            playing = true;
+            window.Splain.start(GUIDE);
+        },
+        setTheme(name) {
+            SiteThemes.apply(name);
+        },
+    };
+})();
+</script>
+
+</body>
+</html>

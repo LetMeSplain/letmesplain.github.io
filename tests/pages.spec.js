@@ -3,7 +3,7 @@ import { builtFiles, collectErrors } from './helpers.js';
 
 // Check 1: no console errors on any page. The home page runs its ~5 s intro (from
 // Task 8 on), so it is watched for longer.
-const PAGES = ['/', '/about.html', '/manifesto.html', '/docs/', '/docs/ci.html', '/404.html'];
+const PAGES = ['/', '/about.html', '/manifesto.html', '/docs/', '/docs/ci.html', '/404.html', '/hero-demo.html'];
 
 for (const path of PAGES) {
     test(`${path} loads without console errors`, async ({ page }) => {
