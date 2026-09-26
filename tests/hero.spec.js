@@ -73,7 +73,8 @@ test.describe('the stage hero', () => {
 });
 
 test.describe('the stage hero, reduced motion', () => {
-    test.use({ reducedMotion: 'reduce' });
+    // Through contextOptions: @playwright/test 1.61 has no top-level reducedMotion option and ignores it.
+    test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
     test('the guide step shows, static; the host never re-dresses; the dot never pulses', async ({ page }) => {
         await page.goto('/');
