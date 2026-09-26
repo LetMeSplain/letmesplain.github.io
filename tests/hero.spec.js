@@ -49,6 +49,23 @@ test.describe('the stage hero', () => {
         await expect(page.locator('[data-splain-dot]')).toHaveClass(/\bdot-pulse\b/, { timeout: 3000 });
     });
 
+    test('the dot does not pulse while a guide is running', async ({ page }) => {
+        // The pulse clears itself after 1 s, so it is recorded as it happens: a retrying
+        // not.toHaveClass would simply wait it out.
+        await page.addInitScript(() => {
+            window.__pulsed = false;
+            new MutationObserver(() => {
+                if (document.querySelector('[data-splain-dot].dot-pulse')) window.__pulsed = true;
+            }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
+        });
+        await page.goto('/');
+        await page.getByRole('button', { name: TOUR }).click();
+        await page.locator('.driver-popover-next-btn').click(); // step 2 scrolls the hero out of view
+        await expect(page.locator('[data-splain="demo-app"]')).toHaveClass(/driver-active-element/);
+        await page.waitForTimeout(1500);
+        expect(await page.evaluate(() => window.__pulsed)).toBe(false);
+    });
+
     test('the site tour opens on the hero copy', async ({ page }) => {
         await page.goto('/');
         await page.getByRole('button', { name: TOUR }).click();

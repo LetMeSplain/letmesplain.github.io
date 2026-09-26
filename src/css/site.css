@@ -458,6 +458,28 @@ html.intro .lamp.is-live { animation: none; }
 @keyframes lamp-mote { to { transform: translate(var(--dx), var(--dy)); } }
 @keyframes lamp-failsafe { to { opacity: 0; visibility: hidden; } }
 
+/* ── The intro (hero.js) ──────────────────────────────────────────────────
+   The headline is never under the veil: AA contrast from the first frame, whatever
+   the script timing. Nothing between the h1 and <body> may form a stacking context
+   (no transform, filter, opacity < 1 or z-index on .hero or .hero-copy). */
+html.intro .hero h1 { position: relative; z-index: 41; }
+
+.lamp-caption {
+    position: fixed;
+    right: 5rem;
+    bottom: 1.9rem;
+    z-index: 42;
+    margin: 0;
+    font: italic 1.15rem/1 var(--serif);
+    color: var(--ink);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.7);
+    opacity: 0;
+    transform: translateX(8px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+    pointer-events: none;
+}
+.lamp-caption.is-on { opacity: 1; transform: none; }
+
 /* ── Small screens ─────────────────────────────────────────────────────── */
 
 @media (max-width: 760px) {

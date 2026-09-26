@@ -29,16 +29,23 @@
 <link rel="stylesheet" href="css/site.css">
 <script>
     /* Motion gate — runs before first paint. html.motion-ready turns on the page's
-       motion (section entrances, the idle theme show, the dot's pulse); it is never
-       set under reduced motion or without JavaScript, so those visitors get the lit,
-       still page. */
+       motion (section entrances, the idle theme show, the dot's pulse); html.intro
+       drops the lamp's veil for the once-per-session intro (hero.js). Neither is set
+       under reduced motion or without JavaScript — those visitors get the lit, still
+       page — and a deep link (#section, ?start=guide) skips the intro. */
     (function (html) {
         if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         html.classList.add('motion-ready');
+        if (location.hash || /[?&]start=/.test(location.search)) return;
+        try {
+            if (!sessionStorage.getItem('lms:intro-seen')) html.classList.add('intro');
+        } catch (e) { /* no storage, no memory of a visit: skip the intro */ }
     })(document.documentElement);
 </script>
 </head>
 <body>
+<div class="lamp" aria-hidden="true"><div class="lamp-veil"></div></div>
+<p class="lamp-caption" aria-hidden="true">It’s running on this page.</p>
 
 <header class="site-head">
     <div class="wrap">
@@ -450,6 +457,7 @@ php artisan splain:doctor             # verifies the install end to end</code></
 <script src="vendor/standalone.js"></script>
 <script src="js/themes.js"></script>
 <script src="js/site.js"></script>
+<script src="js/lamp.js"></script>
 <script src="js/hero.js"></script>
 
 </body>
