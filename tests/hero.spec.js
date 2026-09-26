@@ -1,10 +1,22 @@
 import { test, expect } from '@playwright/test';
-import { at, probeFocusAndScroll, skipIntro } from './helpers.js';
+import { at, changes, probeFocusAndScroll, sampleRootVar, skipIntro } from './helpers.js';
 
 const TOUR = 'Take the tour — on this page';
+const SAAS = '99, 102, 241';
 const stageFrame = (page) => page.frameLocator('.stage-frame');
 const framePrimary = (page) => page.frame({ url: /hero-demo\.html/ })
     .evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--primary-500').trim());
+
+/** The pulse clears itself after 1 s, so it is recorded as it happens: a retrying
+    not.toHaveClass would simply wait it out. Read window.__pulsed. */
+async function recordPulse(page) {
+    await page.addInitScript(() => {
+        window.__pulsed = false;
+        new MutationObserver(() => {
+            if (document.querySelector('[data-splain-dot].dot-pulse')) window.__pulsed = true;
+        }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    });
+}
 
 test.describe('the stage hero', () => {
     test.beforeEach(async ({ page }) => {
@@ -50,14 +62,7 @@ test.describe('the stage hero', () => {
     });
 
     test('the dot does not pulse while a guide is running', async ({ page }) => {
-        // The pulse clears itself after 1 s, so it is recorded as it happens: a retrying
-        // not.toHaveClass would simply wait it out.
-        await page.addInitScript(() => {
-            window.__pulsed = false;
-            new MutationObserver(() => {
-                if (document.querySelector('[data-splain-dot].dot-pulse')) window.__pulsed = true;
-            }).observe(document, { subtree: true, attributes: true, attributeFilter: ['class'] });
-        });
+        await recordPulse(page);
         await page.goto('/');
         await page.getByRole('button', { name: TOUR }).click();
         await page.locator('.driver-popover-next-btn').click(); // step 2 scrolls the hero out of view
@@ -94,12 +99,18 @@ test.describe('the stage hero, reduced motion', () => {
     test.use({ contextOptions: { reducedMotion: 'reduce' } });
 
     test('the guide step shows, static; the host never re-dresses; the dot never pulses', async ({ page }) => {
+        await recordPulse(page);
         await page.goto('/');
         await expect(stageFrame(page).locator('.driver-popover')).toBeVisible({ timeout: 4000 });
-        const first = await framePrimary(page);
+
+        // In view, where a cycle would run: the host keeps its clothes for 5 s, read throughout.
+        await expect(page.locator('.stage')).toBeInViewport({ ratio: 0.25 });
+        expect(changes(await sampleRootVar(page.frame({ url: /hero-demo\.html/ }), '--primary-500', 5000))).toEqual([SAAS]);
+
+        // Then the hero leaves the viewport, where the pulse would fire.
         await page.locator('#receipts').scrollIntoViewIfNeeded();
-        await page.waitForTimeout(5000);
-        expect(await framePrimary(page)).toBe(first);
-        await expect(page.locator('[data-splain-dot]')).not.toHaveClass(/\bdot-pulse\b/);
+        await expect(page.locator('#hero')).not.toBeInViewport();
+        await page.waitForTimeout(1500);
+        expect(await page.evaluate(() => window.__pulsed)).toBe(false);
     });
 });
