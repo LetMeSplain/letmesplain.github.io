@@ -1,8 +1,10 @@
-// Static build: copy src/ verbatim, render content/docs/*.md into the docs shell.
+// Static build: copy src/ (the site's own scripts stripped of comments and whitespace),
+// render content/docs/*.md into the docs shell.
 // No framework, no client-side rendering — the identity is hand-authored and the
 // docs are RENDERED from package markdown (synced by bin/sync-docs.sh), never forked.
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
+import { transformSync } from 'esbuild';
 import hljs from 'highlight.js';
 import { Marked } from 'marked';
 
@@ -58,6 +60,23 @@ mkdirSync('dist/docs', { recursive: true });
 for (const entry of readdirSync('src')) {
     if (entry === 'templates') continue;
     cpSync(`src/${entry}`, `dist/${entry}`, { recursive: true });
+}
+
+// The site's own scripts ship without comments or whitespace, and nothing else changes:
+// no renaming, no syntax rewrites; the source is ES2020, so nothing is lowered, and UTF-8
+// text stays as written. Vendored bundles (src/vendor) are already minified. This runs
+// before the cache-busting hashes below, so they are hashes of what actually ships.
+for (const name of readdirSync('src/js').filter((file) => file.endsWith('.js'))) {
+    const { code } = transformSync(readFileSync(`src/js/${name}`, 'utf8'), {
+        loader: 'js',
+        minifyWhitespace: true,
+        minifySyntax: false,
+        minifyIdentifiers: false,
+        legalComments: 'none',
+        charset: 'utf8',
+        target: 'es2020',
+    });
+    writeFileSync(`dist/js/${name}`, code);
 }
 
 const shell = readFileSync('src/templates/docs.html', 'utf8');

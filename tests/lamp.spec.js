@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 
 // Unit-level checks of the lamp in a real browser: a fixture page, the real
-// stylesheet, the real script. No server needed.
+// stylesheet, the real script as it ships (built into dist/). No server needed.
 const FIXTURE = `<!doctype html>
 <html class="intro"><head></head>
 <body style="margin:0; height:700px; overflow:hidden">
@@ -19,7 +19,7 @@ test.describe('the lamp', () => {
     test.beforeEach(async ({ page }) => {
         await page.setContent(FIXTURE);
         await page.addStyleTag({ path: 'src/css/site.css' });
-        await page.addScriptTag({ path: 'src/js/lamp.js' });
+        await page.addScriptTag({ path: 'dist/js/lamp.js' });
     });
 
     test('the veil is down before any script, with the failsafe armed', async ({ page }) => {
