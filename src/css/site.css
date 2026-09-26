@@ -480,6 +480,33 @@ html.intro .hero h1 { position: relative; z-index: 41; }
 }
 .lamp-caption.is-on { opacity: 1; transform: none; }
 
+/* ── Section entrances (reveal.js) ────────────────────────────────────────
+   Lit is the default. html.motion-ready (the head gate) enables the "before" state;
+   reveal.js adds .lit to each section once. Body text is never dimmed. */
+.eyebrow { position: relative; }
+.sweep {
+    position: absolute;
+    left: -1.2rem;
+    top: 50%;
+    z-index: -1;
+    width: 17rem;
+    height: 2.6rem;
+    border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(240, 164, 65, 0.2), rgba(240, 164, 65, 0));
+    opacity: 0;
+    transform: translate(-60%, -50%);
+    pointer-events: none;
+}
+.motion-ready main section .eyebrow,
+.motion-ready main section h2 { transition: color 0.9s ease; }
+.motion-ready main section:not(.lit) .eyebrow { color: var(--muted); }
+.motion-ready main section:not(.lit) h2 { color: rgba(236, 231, 221, 0.7); }
+.motion-ready main section.lit .sweep {
+    opacity: 1;
+    transform: translate(0, -50%);
+    transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
 /* ── Small screens ─────────────────────────────────────────────────────── */
 
 @media (max-width: 760px) {
