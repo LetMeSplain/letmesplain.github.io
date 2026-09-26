@@ -54,6 +54,14 @@ test.describe('the intro', () => {
         });
     }
 
+    test('a reload after a ?start= arrival stays lit: no veil, no intro', async ({ page }) => {
+        await page.goto('/?start=tour-this-site');
+        await expect(page).not.toHaveURL(/start=/); // the engine strips it, so the reload is of the bare page
+        await page.reload();
+        expect(await hasClass(page, 'intro')).toBe(false);
+        await expect(page.locator('.lamp')).toBeHidden();
+    });
+
     test('if lamp.js never loads, there is no intro — just the lit page', async ({ page }) => {
         await page.route('**/js/lamp.js*', (route) => route.abort());
         await page.goto('/');

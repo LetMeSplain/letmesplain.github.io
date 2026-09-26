@@ -32,11 +32,17 @@
        motion (section entrances, the idle theme show, the dot's pulse); html.intro
        drops the lamp's veil for the once-per-session intro (hero.js). Neither is set
        under reduced motion or without JavaScript — those visitors get the lit, still
-       page — and a deep link (#section, ?start=guide) skips the intro. */
+       page — and a deep link (#section, ?start=guide) skips the intro and marks it
+       seen: the engine strips ?start=, so a reload would otherwise bring it back. */
     (function (html) {
         if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
         html.classList.add('motion-ready');
-        if (location.hash || /[?&]start=/.test(location.search)) return;
+        if (location.hash || /[?&]start=/.test(location.search)) {
+            try {
+                sessionStorage.setItem('lms:intro-seen', '1');
+            } catch (e) { /* no storage: the intro is skipped anyway */ }
+            return;
+        }
         try {
             if (!sessionStorage.getItem('lms:intro-seen')) html.classList.add('intro');
         } catch (e) { /* no storage, no memory of a visit: skip the intro */ }
