@@ -2,7 +2,8 @@
    Identity tokens are from the committed brief (splain/docs/website-brief.md §3):
    warm near-black ground, paper-white ink, ONE amber torch accent, bookish serif
    display over quiet system sans. Green is reserved for validator-pass semantics
-   only. Motion budget: the dot's breathing glow + the spotlight transition. */
+   only. Motion: the lamplit intro, one-shot section entrances, the idle theme show and
+   the dot's breathing — reduced motion turns all of it off, and nothing sets the pace. */
 
 :root {
     --ground: #1b191e;
@@ -360,7 +361,7 @@ pre code { background: none; padding: 0; }
 .shot img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 0.55rem; display: block; }
 .shot figcaption { font-size: 0.83rem; color: var(--muted); margin-top: 0.5rem; }
 
-/* ── Motion: the entire budget ─────────────────────────────────────────── */
+/* ── Motion ─────────────────────────────────────────────────────────────── */
 
 @keyframes dot-breathe {
     0%, 100% { box-shadow: 0 0 0 0 rgba(240, 164, 65, 0.35); }
@@ -371,6 +372,55 @@ pre code { background: none; padding: 0; }
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
 }
+
+/* ── The lamp (lamp.js; the intro in hero.js) ─────────────────────────────
+   A fixed layer over the whole viewport, shown only while html.intro is set (the head
+   gate decides before first paint). If the script never takes over — it adds .is-live —
+   the failsafe lifts the veil by itself: the page is never left in the dark. */
+.lamp { display: none; }
+html.intro .lamp {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 40; /* over the sticky header (30), under Splain's dot (2147483000) */
+    pointer-events: none;
+    --lx: 50%;
+    --ly: 12rem;
+    --rx: 6px;
+    --ry: 6px;
+    animation: lamp-failsafe 0.6s ease 6s forwards;
+}
+html.intro .lamp.is-live { animation: none; }
+.lamp[hidden] { display: none !important; }
+
+.lamp-veil,
+.lamp-beam,
+.lamp-dust { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+.lamp-veil {
+    background:
+        radial-gradient(ellipse var(--rx) var(--ry) at var(--lx) var(--ly), rgba(240, 164, 65, 0.09) 0%, rgba(240, 164, 65, 0) 55%),
+        radial-gradient(ellipse var(--rx) var(--ry) at var(--lx) var(--ly), rgba(13, 12, 15, 0) 0%, rgba(13, 12, 15, 0) 56%, rgba(13, 12, 15, 0.6) 78%, rgba(13, 12, 15, 0.9) 100%);
+}
+
+.lamp-beam polygon { transition: opacity 0.4s ease; }
+
+.lamp-dust {
+    -webkit-mask-image: radial-gradient(ellipse var(--rx) var(--ry) at var(--lx) var(--ly), #000 0%, #000 40%, transparent 72%);
+    mask-image: radial-gradient(ellipse var(--rx) var(--ry) at var(--lx) var(--ly), #000 0%, #000 40%, transparent 72%);
+}
+.lamp-dust i {
+    position: absolute;
+    width: 2.5px;
+    height: 2.5px;
+    border-radius: 50%;
+    background: #ffe7c2;
+    box-shadow: 0 0 4px rgba(255, 210, 150, 0.9);
+    animation: lamp-mote var(--t) ease-in-out var(--dl) infinite alternate;
+}
+
+@keyframes lamp-mote { to { transform: translate(var(--dx), var(--dy)); } }
+@keyframes lamp-failsafe { to { opacity: 0; visibility: hidden; } }
 
 /* ── Small screens ─────────────────────────────────────────────────────── */
 
