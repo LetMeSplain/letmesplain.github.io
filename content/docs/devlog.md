@@ -1,4 +1,4 @@
-<!-- synced from splain@a738cf8 docs/devlog.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@82a3c9b docs/devlog.md — edit THERE, then re-run bin/sync-docs.sh -->
 
 # Development log
 
@@ -41,5 +41,5 @@ versions. Entries use the usual **Added / Changed / Fixed** shape.
 ## Earlier
 
 Development before this log started is captured in the [Changelog](changelog.md)'s
-capability sections: the playback engine, the "can't silently rot" drift gate, tracks &
+capability sections: the playback engine, the drift gate, tracks &
 progress, introspection & generation, and the Filament v3/v4 support matrix.

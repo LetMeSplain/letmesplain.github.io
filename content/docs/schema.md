@@ -1,4 +1,4 @@
-<!-- synced from splain@a738cf8 docs/schema.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@82a3c9b docs/schema.md — edit THERE, then re-run bin/sync-docs.sh -->
 
 # The guide JSON, field by field
 

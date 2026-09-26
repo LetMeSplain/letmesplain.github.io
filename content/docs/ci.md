@@ -1,6 +1,6 @@
-<!-- synced from splain@a738cf8 docs/ci.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@82a3c9b docs/ci.md — edit THERE, then re-run bin/sync-docs.sh -->
 
-# CI: guides that can't silently rot
+# CI: catch broken guide anchors before they ship
 
 *Catch guides that break when your UI changes — in CI (your CI: the automated checks that
 run before you merge code), before users see them.*
@@ -98,7 +98,7 @@ jobs:
         with: { php-version: '8.3' }
       - run: composer install --no-interaction --prefer-dist
       - run: cp .env.example .env && php artisan key:generate   # boot only, no DB
-      - name: Guides can't silently rot
+      - name: Check guides
         run: php artisan splain:check --drift --strict database/splain/*.json
 ```
 

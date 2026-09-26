@@ -1,4 +1,4 @@
-<!-- synced from splain@a738cf8 docs/checking.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@82a3c9b docs/checking.md — edit THERE, then re-run bin/sync-docs.sh -->
 
 # Checking guides (`splain:check`)
 

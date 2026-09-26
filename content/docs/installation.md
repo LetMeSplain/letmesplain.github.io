@@ -1,14 +1,14 @@
-<!-- synced from splain@a738cf8 docs/installation.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@82a3c9b docs/installation.md — edit THERE, then re-run bin/sync-docs.sh -->
 
 # Installing Splain
 
 Splain is an add-on for Filament (the admin-panel toolkit for Laravel/PHP apps). It
 adds a small helper dot to your admin pages — guided, code-anchored walkthroughs and
-page tours that live in your own database, so your in-app help can't silently go out
-of date. This page gets you from `composer require` to a working helper dot, and
-explains every switch you can flip.
+page tours that live in your own database, with a CI check that catches a broken
+anchor before your users do. This page gets you from `composer require` to a working
+helper dot, and explains every switch you can flip.
 
-**Requirements:** PHP 8.3+, Laravel 11–13, Filament 3.2+ **or** Filament 4.x (both majors tested in CI on every push), Livewire 3.
+**Requirements:** PHP 8.3+, Laravel 11–13, Filament 3.3+, 4.x **or** 5.x (all three majors tested in CI on every push incl. the workbench browser e2e, and each verified with a clean install + walkthrough on a fresh app), Livewire 3 or 4.
 
 ## 1. Require the package
 
@@ -157,8 +157,10 @@ published-status publish. You never need anything else to ship guides.
 visual on-page **Studio** (the element picker and review inbox), the **Hub**
 (Filament resources — the pages that create/list/edit one kind of record, e.g.
 Employees — for non-dev guide management), track **assignment**,
-onboarding-completion **reporting**, and the governed **attested publish**. To
-install it:
+onboarding-completion **reporting**, and the governed **attested publish**.
+
+**Pro follows the free release** — it isn't installable yet. It will be distributed
+through a private Composer repository and install the ordinary way:
 
 ```bash
 composer require splain/pro

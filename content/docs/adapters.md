@@ -1,4 +1,4 @@
-<!-- synced from splain@a738cf8 docs/adapters.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@82a3c9b docs/adapters.md — edit THERE, then re-run bin/sync-docs.sh -->
 
 # Splain adapters — architecture & expansion
 
@@ -86,8 +86,8 @@ boots on load.
 | Adapter | Status | Notes |
 |---|---|---|
 | **Filament v3** | shipped | the reference adapter; free playback (`splain/splain`) + the Studio from splain/pro (the separate proprietary package) |
-| **Filament v4** | **shipped + verified (playback AND Studio hub)** | Constraint `^3.2 \|\| ^4.0`, CI runs the full suite on BOTH majors. Verified on a fresh Laravel 13 + Filament v4.11 app: install, all splain:* commands, in-browser playback, and the FULL Studio hub (guide inventory, track builder with ordered-guides repeater + assignment manager, onboarding report). The hub is version-split — see the note below.[^v4split] |
-| **Filament v5** | not yet | exists (5.x); deliberately outside the constraint until v4 is fully served. |
+| **Filament v4** | **shipped + verified (playback AND Studio hub)** | Constraint `^3.3 \|\| ^4.0 \|\| ^5.0`, CI runs the full suite on BOTH majors. Verified on a fresh Laravel 13 + Filament v4.11 app: install, all splain:* commands, in-browser playback, and the FULL Studio hub (guide inventory, track builder with ordered-guides repeater + assignment manager, onboarding report). The hub is version-split — see the note below.[^v4split] |
+| **Filament v5** | **shipped + verified (install + walkthrough on a virgin app)** | `^5.0` (pulls Livewire 4) is declared and the PHP suite runs on it in CI at floor and latest. The adapter uses only stable APIs (Plugin, PanelsRenderHook, FilamentAsset, Panel) and the introspector reads source text rather than booting form/table objects, so nothing in `src/` changed. Verified 2026-09-16 on a virgin Laravel 13 + Filament 5.8 (Livewire 4) app: install from the export following the docs, `splain:doctor` green, a two-step walkthrough played to Done. Still unexercised on v5: reveal-driven steps (tabs/dropdowns/modals), tours, Privacy Mode — the v4 row's fuller bar. |
 | **pure TypeScript / standalone** | **shipped (v0.1, reference)** | Splain with no Filament and no PHP: `resources/dist/standalone.js` renders the launcher/checklist chrome (neutral skin) from a payload object and boots the engine. **Browser-verified end-to-end** (launcher, checklist, tour, walkthrough spotlight, and decision branching) on a plain HTML page with `window.Livewire`/`window.filament` both `undefined`. See below + `examples/standalone/`. This is all free playback; the Studio (authoring) is a separate Laravel-side concern that ships in splain/pro (the separate proprietary package). |
 | **Livewire without Filament** | designed | same engine; the adapter renders the launcher in the host's own Blade/Livewire components. Livewire events already drive it. |
 | **Inertia / Vue, plain Blade** | designed | dispatch `splain:navigated` from the router's after-navigate hook; render the launcher as a Vue component / Blade partial. |

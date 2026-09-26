@@ -1,9 +1,9 @@
-<!-- synced from splain@a738cf8 docs/studio.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@82a3c9b docs/studio.md — edit THERE, then re-run bin/sync-docs.sh -->
 
 # The Studio
 
-> **The Studio ships in `splain/pro`** — a separate, proprietary package (`composer
-> require splain/pro`). The free package (`splain/splain`, Apache-2.0) is the playback
+> **The Studio ships in `splain/pro`** — a separate, proprietary package that **follows
+> the free release** (it will install with `composer require splain/pro`). The free package (`splain/splain`, Apache-2.0) is the playback
 > engine: it serves published guides and runs the launcher dot. The Studio is the paid
 > layer on top — the on-page visual editor, the hub, and the governed attested-publish
 > gate. Everything below describes that Pro layer unless noted otherwise.
