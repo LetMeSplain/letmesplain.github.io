@@ -160,6 +160,42 @@ section { padding: 4.5rem 0; border-bottom: 1px solid var(--line); }
 
 .cta-row { display: flex; flex-wrap: wrap; gap: 0.8rem; align-items: center; }
 
+/* ── The stage hero (spec §4.1): centred copy over a framed sample app ───── */
+
+.hero-copy { text-align: center; }
+.hero-copy h1,
+.hero-copy .support { margin-left: auto; margin-right: auto; }
+.hero-copy .cta-row { justify-content: center; }
+
+/* The app renders at a fixed 1040×440 inside the frame and scales as one picture
+   (hero.js sets --k), so the engine's popover sits exactly where it would in a real
+   host. The aspect ratio reserves the space up front: no layout shift. */
+.stage {
+    position: relative;
+    max-width: 65rem;
+    margin: 3rem auto 0;
+    aspect-ratio: 1040 / 440;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: #141317;
+    box-shadow: 0 30px 80px -24px rgba(0, 0, 0, 0.65);
+}
+.stage-frame {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 1040px;
+    height: 440px;
+    border: 0;
+    transform-origin: 0 0;
+    transform: scale(var(--k, 1));
+}
+
+/* Longhand on purpose (same trap as .hero): shorthand clobbers .wrap's side padding. */
+.tiers-note { padding-top: 2rem; padding-bottom: 2rem; border-bottom: 1px solid var(--line); }
+.tiers-note .support { color: var(--muted); max-width: 44em; margin: 0; }
+
 .btn {
     display: inline-block;
     font: 600 0.95rem/1 var(--sans);
@@ -444,6 +480,12 @@ html.intro .lamp.is-live { animation: none; }
 [data-splain-dot] {
     background: rgb(var(--primary-600)) !important;
     animation: dot-breathe 3.4s ease-in-out infinite;
+}
+
+/* The dot's one pulse as the hero scrolls away (and in the intro's dot beat). */
+[data-splain-dot].dot-pulse { animation: dot-pulse 0.9s ease-in-out 1; }
+@keyframes dot-pulse {
+    50% { transform: scale(1.14); box-shadow: 0 0 0 14px rgba(var(--primary-500), 0.16), 0 0 60px rgba(var(--primary-500), 0.8); }
 }
 
 /* Theme flips stay live DURING the walkthrough — the point of the demo. driver.css

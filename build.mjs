@@ -99,7 +99,7 @@ writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/si
 // Cache-busting: content-hash the versionable local assets and stamp every reference
 // to them in the built HTML with ?v=<hash>. A CSS/JS fix then changes the URL, so
 // browsers and the CDN fetch it immediately instead of serving a stale cached copy.
-const ASSETS = ['css/site.css', 'js/themes.js', 'js/lamp.js', 'hero-demo.html', 'js/site.js', 'vendor/splain.css', 'vendor/splain.js', 'vendor/standalone.js'];
+const ASSETS = ['css/site.css', 'js/themes.js', 'js/lamp.js', 'hero-demo.html', 'js/hero.js', 'js/site.js', 'vendor/splain.css', 'vendor/splain.js', 'vendor/standalone.js'];
 const hashes = [];
 for (const asset of ASSETS) {
     try {

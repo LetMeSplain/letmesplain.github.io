@@ -27,6 +27,16 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='34' fill='%23f0a441'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="vendor/splain.css">
 <link rel="stylesheet" href="css/site.css">
+<script>
+    /* Motion gate — runs before first paint. html.motion-ready turns on the page's
+       motion (section entrances, the idle theme show, the dot's pulse); it is never
+       set under reduced motion or without JavaScript, so those visitors get the lit,
+       still page. */
+    (function (html) {
+        if (!window.matchMedia || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        html.classList.add('motion-ready');
+    })(document.documentElement);
+</script>
 </head>
 <body>
 
@@ -45,28 +55,39 @@
 
 <main>
 
-<div class="hero wrap" id="hero" data-splain="hero">
-    <span class="eyebrow">hero</span>
-    <h1>Your app can <em>explain itself</em>.</h1>
-    <p class="support">
-        In-app walkthroughs for Laravel &amp; Filament, anchored to your code and checked in CI.
-        The guidance runs entirely inside your app.
-    </p>
-    <p class="support" style="color:var(--muted); max-width:44em;">
-        <strong>Free &amp; open (Apache-2.0):</strong> the walkthrough player, the CI checks that catch
-        broken guides before they ship, and uncapped AI generation — everything a solo developer
-        needs. <strong>Pro (for teams):</strong> the visual editor and the team tools (review,
-        assignment, and completion reports). The specifics are named — and defined — further down.
-    </p>
-    <div class="cta-row">
-        <button class="btn btn-torch" data-tour-start type="button">Take the tour — on this page</button>
-        <a class="btn btn-quiet" href="https://lamplight-demo.laravel.cloud" target="_blank" rel="noopener">Try a live demo app ↗</a>
-        <a class="btn btn-quiet" href="docs/">Read the docs</a>
+<div class="hero wrap" id="hero">
+    <div class="hero-copy" data-splain="hero">
+        <span class="eyebrow">hero</span>
+        <h1>Your app can <em>explain itself</em>.</h1>
+        <p class="support">
+            In-app walkthroughs for Laravel &amp; Filament, anchored to your code and checked in CI.
+            The guidance runs entirely inside your app.
+        </p>
+        <div class="cta-row">
+            <button class="btn btn-torch" data-tour-start type="button">Take the tour — on this page</button>
+            <a class="btn btn-quiet" href="https://lamplight-demo.laravel.cloud" target="_blank" rel="noopener">Try a live demo app ↗</a>
+            <a class="btn btn-quiet" href="docs/">Read the docs</a>
+        </div>
+        <p class="phone-hint">That tour launches from the small floating dot already live in the
+        corner of this very page — Splain is running on the page you're reading. On a phone? The tour
+        and docs work great here — the live demo is a desktop admin panel, so bookmark it for the big
+        screen.</p>
     </div>
-    <p class="phone-hint">That tour launches from the small floating dot already live in the
-    corner of this very page — Splain is running on the page you're reading. On a phone? The tour
-    and docs work great here — the live demo is a desktop admin panel, so bookmark it for the big
-    screen.</p>
+    <div class="stage" data-stage>
+        <iframe class="stage-frame" src="hero-demo.html" inert aria-hidden="true" tabindex="-1"
+                title="Splain playing a guide on a sample app"></iframe>
+    </div>
+</div>
+
+<div class="tiers-note">
+    <div class="wrap">
+        <p class="support">
+            <strong>Free &amp; open (Apache-2.0):</strong> the walkthrough player, the CI checks that catch
+            broken guides before they ship, and uncapped AI generation — everything a solo developer
+            needs. <strong>Pro (for teams):</strong> the visual editor and the team tools (review,
+            assignment, and completion reports). The specifics are named — and defined — further down.
+        </p>
+    </div>
 </div>
 
 <section id="demo">
@@ -429,6 +450,7 @@ php artisan splain:doctor             # verifies the install end to end</code></
 <script src="vendor/standalone.js"></script>
 <script src="js/themes.js"></script>
 <script src="js/site.js"></script>
+<script src="js/hero.js"></script>
 
 </body>
 </html>
