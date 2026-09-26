@@ -483,7 +483,7 @@ html.intro .hero h1 { position: relative; z-index: 41; }
 /* ── Section entrances (reveal.js) ────────────────────────────────────────
    Lit is the default. html.motion-ready (the head gate) enables the "before" state;
    reveal.js adds .lit to each section once. Body text is never dimmed. */
-.eyebrow { position: relative; }
+.eyebrow { position: relative; z-index: 0; } /* its own stacking context: the glow stays above any section background */
 .sweep {
     position: absolute;
     left: -1.2rem;

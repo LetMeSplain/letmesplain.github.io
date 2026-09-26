@@ -67,6 +67,31 @@ test.describe('the intro', () => {
         expect(await hasClass(page, 'intro')).toBe(true);
         await expect(page.locator('.lamp')).toBeHidden({ timeout: 8000 });
     });
+
+    test('a late hero.js never re-darkens a page the failsafe already lit', async ({ page }) => {
+        await page.route('**/js/hero.js*', async (route) => {
+            await new Promise((resolve) => setTimeout(resolve, 7000));
+            await route.continue();
+        });
+        await page.goto('/', { waitUntil: 'commit' });
+        await expect(page.locator('.lamp')).toBeHidden({ timeout: 8000 }); // the failsafe lifted it
+        await at(page, 9000);                                                // hero.js has run by now
+        await expect(page.locator('.lamp')).toBeHidden();
+        expect(await hasClass(page, 'intro')).toBe(false);
+    });
+
+    test('ending the intro early cancels the theme beat even when the frame loads late', async ({ page }) => {
+        await page.route('**/hero-demo.html*', async (route) => {
+            await new Promise((resolve) => setTimeout(resolve, 4000));
+            await route.continue();
+        });
+        await page.goto('/', { waitUntil: 'domcontentloaded' });
+        await at(page, 3000);                    // the 1.9 s beat has fired; the frame hasn't loaded
+        await page.keyboard.press('Shift');      // any input ends the intro
+        await at(page, 5500);                    // the frame has loaded; the rest cycle's first tick is later
+        const dark = await page.frameLocator('.stage-frame').locator('html').evaluate((el) => el.classList.contains('dark'));
+        expect(dark).toBe(false);                // still indigo (saas) — the cancelled beat did not apply green
+    });
 });
 
 test.describe('the intro, filmed at 2×', () => {

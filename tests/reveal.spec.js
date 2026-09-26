@@ -37,6 +37,40 @@ test.describe('section entrances', () => {
             await expect(page.locator('#studio')).toHaveClass(/\blit\b/, { timeout: 2000 });
         });
     });
+
+    test('the label glow stays visible over a section that has its own background', async ({ page }) => {
+        await page.goto('/');
+        await page.addStyleTag({ content: '#pricing { background: rgb(36, 31, 42); }' });
+        const section = page.locator('#pricing');
+        await section.scrollIntoViewIfNeeded();
+        await expect(section).toHaveClass(/\blit\b/, { timeout: 2000 });
+
+        // scrollIntoViewIfNeeded can leave the eyebrow under the sticky site header (.site-head,
+        // z-index 30) — nothing to do with the sweep's own stacking. Nudge clear of it before
+        // sampling, or the sample point reads the header's blur instead of the section.
+        await page.evaluate(() => {
+            const headBottom = document.querySelector('.site-head').getBoundingClientRect().bottom;
+            const eyebrowTop = document.querySelector('#pricing .eyebrow').getBoundingClientRect().top;
+            if (eyebrowTop < headBottom + 20) window.scrollBy(0, eyebrowTop - (headBottom + 20));
+        });
+        await page.waitForTimeout(1100); // the 0.9 s sweep settles
+
+        const box = await section.locator('.sweep').boundingBox();
+        const png = await page.screenshot({ clip: { x: box.x + box.width / 2, y: box.y + box.height * 0.2, width: 1, height: 1 } });
+        const red = await page.evaluate(async (b64) => {
+            const img = new Image();
+            img.src = `data:image/png;base64,${b64}`;
+            await img.decode();
+            const canvas = document.createElement('canvas');
+            canvas.width = 1;
+            canvas.height = 1;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0);
+            return ctx.getImageData(0, 0, 1, 1).data[0];
+        }, png.toString('base64'));
+
+        expect(red).toBeGreaterThan(36 + 8); // the warm glow tints the section background
+    });
 });
 
 test.describe('section entrances, reduced motion', () => {

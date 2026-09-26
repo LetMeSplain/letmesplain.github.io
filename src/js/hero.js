@@ -81,7 +81,9 @@
     // ── The intro ────────────────────────────────────────────────────────
     const layer = document.querySelector('.lamp');
 
-    if (!html.classList.contains('intro') || window.scrollY >= 40 || !window.Lamp || !layer) {
+    // Past ~5.5 s the CSS failsafe has lifted (or is lifting) the veil — starting the
+    // intro now would re-darken a page the visitor is already reading.
+    if (!html.classList.contains('intro') || window.scrollY >= 40 || !window.Lamp || !layer || performance.now() > 5500) {
         html.classList.remove('intro');
         restState();
         return;
@@ -136,6 +138,7 @@
         at(700, () => lamp.to(stage, { padX: 24, padY: 20, ms: 800 }));
         at(1200, () => demoReady.then((api) => api.play()));
         at(1900, () => demoReady.then((api) => {
+            if (finished) return; // the visitor ended the intro before the frame was ready
             themeIndex = CYCLE.indexOf('fintech'); // indigo → green: the popover changes clothes
             api.setTheme('fintech');
         }));
