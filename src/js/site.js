@@ -101,7 +101,7 @@
               instruction: 'After the tour: flip a theme and press “Play the walkthrough.” The popover you’re reading right now will re-dress itself from that app’s design tokens — the same absorption it does inside a Filament panel.',
               selector: '[data-splain="demo-app"]', popover_side: 'top', next: 'receipts' },
             { key: 'receipts', kind: 'instruction', playback: 'direct', title: 'Receipts, not promises',
-              instruction: 'Every card here describes shipped, tested behavior — checked on every push across two PHP versions, two Filament majors, and three browser engines.',
+              instruction: 'Every card here describes built, tested behavior — checked on every push across three PHP versions, three Filament majors, and two browser engines (Chromium and WebKit).',
               selector: '[data-splain="receipts"]', next: 'honest' },
             { key: 'honest', kind: 'instruction', playback: 'direct', title: 'The honest part',
               instruction: 'Splain states its own limits as a feature. If a claim on this site ever outruns the code, that’s a bug — report it like one.',

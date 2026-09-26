@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { test, expect } from '@playwright/test';
 import { builtFiles, plainText } from './helpers.js';
 
@@ -25,5 +26,22 @@ test.describe('claims', () => {
 
     test('the docs synced from the package claim only the anchor gate', () => {
         expect(sweep(builtFiles('content/docs', ['.md']))).toEqual([]);
+    });
+
+    test('the built site never makes the unbuilt claim', () => {
+        const files = builtFiles('dist', ['.html', '.js']).filter(([file]) => !file.startsWith('vendor/'));
+        expect(sweep(files)).toEqual([]);
+    });
+
+    test('the claims flagged in plan review are fixed (F1–F4)', () => {
+        const home = plainText(readFileSync('dist/index.html', 'utf8'));
+        const tour = plainText(readFileSync('dist/js/site.js', 'utf8'));
+        expect(home).not.toContain('watch it catch the rot');                 // F1
+        expect(home).toContain('watch it catch a broken guide');
+        expect(home).not.toContain('every feature on this page shipped');    // F2
+        expect(tour).not.toContain('three browser engines');                  // F3
+        expect(tour).toContain('two browser engines (chromium and webkit)');
+        expect(home).toContain('is built and demo-able');                     // F4
+        expect(home).toContain("proprietary package that isn't available yet");
     });
 });
