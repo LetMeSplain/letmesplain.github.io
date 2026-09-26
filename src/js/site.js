@@ -25,9 +25,10 @@
     // The site's own identity is a theme like any other — the field manual.
     applyTheme('site');
 
-    // ── Idle cycling (spec §4.3): until someone touches a theme, the demo changes
-    // clothes on its own while it's in view — never during a guide, never under
-    // reduced motion. Leaving the section puts the page back in its own clothes.
+    // ── Idle cycling (spec §4.3): until someone clicks a theme or focus arrives in the
+    // theme row, the demo changes clothes on its own while it's in view — never during a
+    // guide, never under reduced motion. Leaving the section puts the page back in its
+    // own clothes.
     const IDLE_THEMES = ['saas', 'logistics', 'fintech'];
     const demoShell = document.querySelector('.demo-shell');
     const guideRunning = () => document.body.classList.contains('driver-active');
@@ -64,6 +65,10 @@
             applyTheme(button.dataset.theme);
         });
     });
+
+    // Focus stops it too: nothing may flip aria-pressed under a keyboard or
+    // screen-reader user who has just arrived at the buttons.
+    document.querySelector('.theme-row')?.addEventListener('focusin', stopIdle);
 
     // ── The guides: real payloads for the real engine ─────────────────────
 

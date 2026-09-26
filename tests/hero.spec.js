@@ -3,9 +3,9 @@ import { at, changes, probeFocusAndScroll, sampleRootVar, skipIntro } from './he
 
 const TOUR = 'Take the tour — on this page';
 const SAAS = '99, 102, 241';
+const LOGISTICS = '239, 68, 68';
+const FINTECH = '16, 185, 129';
 const stageFrame = (page) => page.frameLocator('.stage-frame');
-const framePrimary = (page) => page.frame({ url: /hero-demo\.html/ })
-    .evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--primary-500').trim());
 
 /** The pulse clears itself after 1 s, so it is recorded as it happens: a retrying
     not.toHaveClass would simply wait it out. Read window.__pulsed. */
@@ -48,11 +48,15 @@ test.describe('the stage hero', () => {
         expect(Math.abs(stage.height - stage.width * 440 / 1040)).toBeLessThanOrEqual(2);
     });
 
-    test('rest state: the host re-dresses every few seconds while the stage is in view', async ({ page }) => {
+    test('the stage cycles once and then rests', async ({ page }) => {
         await page.goto('/');
         await expect(stageFrame(page).locator('.driver-popover')).toBeVisible({ timeout: 4000 });
-        const first = await framePrimary(page);
-        await expect.poll(() => framePrimary(page), { timeout: 6000 }).not.toBe(first);
+        const frame = page.frame({ url: /hero-demo\.html/ });
+        // One pass is three changes ~4 s apart, back to the theme it started from; then rest.
+        const pass = await sampleRootVar(frame, '--primary-500', 13000);
+        const rest = await sampleRootVar(frame, '--primary-500', 5000);
+        expect(changes(pass)).toEqual([SAAS, LOGISTICS, FINTECH, SAAS]);
+        expect(changes(rest)).toEqual([SAAS]);
     });
 
     test('the dot pulses once as the hero leaves the viewport', async ({ page }) => {

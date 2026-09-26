@@ -24,6 +24,15 @@ test.describe('the theme demo, idle', () => {
         expect(changes(await sampleRootVar(page, '--primary-500', 8000))).toEqual(['239, 68, 68']);
     });
 
+    test('focusing a theme button stops the idle show', async ({ page }) => {
+        await page.locator('.demo-shell').scrollIntoViewIfNeeded();
+        await expect.poll(() => rootVar(page, '--primary-500'), { timeout: 5000 }).not.toBe(SITE); // the show is on
+        await page.getByRole('button', { name: 'Logistics' }).focus();
+        const shown = await rootVar(page, '--primary-500');
+        // Under a keyboard user's focus nothing flips: not the theme, so not aria-pressed.
+        expect(changes(await sampleRootVar(page, '--primary-500', 8000))).toEqual([shown]);
+    });
+
     test('waits while a guide is playing', async ({ page }) => {
         await page.getByRole('button', { name: TOUR }).click();
         await page.locator('.driver-popover-next-btn').click(); // step 2 spotlights the demo app

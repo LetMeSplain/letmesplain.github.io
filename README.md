@@ -25,5 +25,9 @@ npm run check        # build + the Playwright checks (Chromium & WebKit) in test
 ```
 
 Content rules live in the package repo (`docs/website-brief.md`): the identity
-tokens, the motion rules (reduced motion honored; motion reacts to scrolling and
-never sets the pace), and the honest-claims constraints every page must respect.
+tokens, the motion rules, and the honest-claims constraints every page must respect.
+The brief's motion rule: epilepsy-safe, `prefers-reduced-motion` honored everywhere,
+and no idle drift — nothing moves without purpose. Two motions here are pending Abe's
+confirmation against that rule: the theme demo's idle show (it stops for good at the
+first click on a theme, or when focus arrives at its buttons) and the hero stage's
+single pass through its host themes before it rests.

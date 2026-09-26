@@ -1,6 +1,7 @@
 /* The hero (spec §4.1, §4.4). Scales the stage frame; plays the once-per-session
    lamplit intro when the head gate set html.intro; then holds the rest state — the
-   frame's guide step up, its host theme changing every ~4 s while in view. Also
+   frame's guide step up, its host theme stepping once through the others (~4 s apart,
+   while in view) and back, then resting. Also
    pulses the corner dot once when the hero first leaves the viewport. The visitor
    sets the pace: any input, scroll or resize ends the intro at once. */
 (() => {
@@ -38,7 +39,8 @@
 
     const guideRunning = () => document.body.classList.contains('driver-active');
 
-    // ── Rest state: the guide step stays up; the host re-dresses while seen ──
+    // ── Rest state: the guide step stays up; while seen, the host re-dresses
+    // through its themes once, back to the one it started in, then rests ──
     let resting = false;
 
     function restState() {
@@ -47,11 +49,13 @@
         demoReady.then((api) => api.play());
         if (!motion) return;
         let inView = false;
+        let steps = 0;
         new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; }, { threshold: 0.25 }).observe(stage);
-        setInterval(() => {
+        const cycle = setInterval(() => {
             if (!inView || document.hidden || guideRunning()) return;
             themeIndex = (themeIndex + 1) % CYCLE.length;
             demoReady.then((api) => api.setTheme(CYCLE[themeIndex]));
+            if (++steps === CYCLE.length) clearInterval(cycle);
         }, 4000);
     }
 
