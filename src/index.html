@@ -1,0 +1,439 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Declare that this page manages its own light/dark surfaces, so Chrome's
+     "force dark web content" (and iOS auto-dark) stops overriding them — the tour
+     popover can then render the light host theme a visitor picks. -->
+<meta name="color-scheme" content="light dark">
+<title>Splain — your app can explain itself</title>
+<meta name="description" content="Splain is a self-hosted Laravel/Filament plugin: guided walkthroughs that spotlight your real UI, anchored to your code so they can't silently rot. Drafted by a model you configure, refined visually, gated by a validator.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Splain">
+<meta property="og:title" content="Splain — your app can explain itself">
+<meta property="og:description" content="Self-hosted, code-anchored walkthroughs for Laravel & Filament — guidance that can't silently rot.">
+<meta property="og:url" content="https://letmesplain.dev/">
+<meta property="og:image" content="https://letmesplain.dev/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:video" content="https://letmesplain.dev/img/studio-narrated.mp4">
+<meta property="og:video:secure_url" content="https://letmesplain.dev/img/studio-narrated.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1400">
+<meta property="og:video:height" content="620">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='34' fill='%23f0a441'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="vendor/splain.css">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+
+<header class="site-head">
+    <div class="wrap">
+        <a class="wordmark" href="./">letme<b>splain</b></a>
+        <nav class="site-nav" aria-label="Site">
+            <a href="./" aria-current="page">Home</a>
+            <a href="docs/">Docs</a>
+            <a href="manifesto.html">Manifesto</a>
+            <a href="about.html">About</a>
+            <a href="https://github.com/letmesplain" rel="noopener">GitHub</a>
+        </nav>
+    </div>
+</header>
+
+<main>
+
+<div class="hero wrap" id="hero" data-splain="hero">
+    <span class="eyebrow">hero</span>
+    <h1>Your app can <em>explain itself</em>.</h1>
+    <p class="support">
+        Splain adds guided, code-anchored walkthroughs to your Laravel/Filament app — in-app
+        help that can't silently go out of date. It's a self-hosted plugin for Laravel (the PHP
+        web framework) and its Filament admin panels (the popular PHP admin-panel framework), and
+        it spotlights your <strong>real UI</strong> — through modals, dropdowns, and across pages.
+        Every step is anchored to your code, a command simulates every guide in your test suite
+        before anything ships, and a model <em>you</em> configure drafts the first pass. The
+        guidance your users see runs entirely inside your app.
+    </p>
+    <p class="support" style="color:var(--muted); max-width:44em;">
+        <strong>Free &amp; open (Apache-2.0):</strong> the walkthrough player, the guards that keep
+        guides from silently rotting, and uncapped AI generation — everything a solo developer
+        needs. <strong>Pro (for teams):</strong> the visual editor and the team tools (review,
+        assignment, and completion reports). The specifics are named — and defined — further down.
+    </p>
+    <div class="cta-row">
+        <button class="btn btn-torch" data-tour-start type="button">Take the tour — on this page</button>
+        <a class="btn btn-quiet" href="https://lamplight-demo.laravel.cloud" target="_blank" rel="noopener">Try a live demo app ↗</a>
+        <a class="btn btn-quiet" href="docs/">Read the docs</a>
+    </div>
+    <p class="phone-hint">That tour launches from the small floating dot already live in the
+    corner of this very page — Splain is running on the page you're reading. On a phone? The tour
+    and docs work great here — the live demo is a desktop admin panel, so bookmark it for the big
+    screen.</p>
+</div>
+
+<section id="demo">
+    <div class="wrap">
+        <span class="eyebrow">wears-your-clothes</span>
+        <h2>Same guide. Your clothes.</h2>
+        <p class="support" style="color:var(--muted); max-width:44em;">
+            Splain's launcher and popovers inherit your app's own colors, fonts, and spacing (its
+            CSS variables) — so the walkthrough looks native in every product it lands in; same
+            guide, your clothes. Flip the theme, then play the walkthrough: what re-skins below is
+            the <strong>real Splain player that ships in the product</strong>, not a mockup, reading
+            the page's CSS variables exactly as it does inside a Filament panel.
+        </p>
+
+        <div class="demo-shell">
+            <div class="theme-row" role="group" aria-label="Demo theme">
+                <span class="label">Dress it as:</span>
+                <button class="theme-btn" data-theme="saas" aria-pressed="false" type="button">
+                    <span class="swatch" style="background:#4f46e5"></span> Indigo SaaS
+                </button>
+                <button class="theme-btn" data-theme="logistics" aria-pressed="false" type="button">
+                    <span class="swatch" style="background:#dc2626"></span> Logistics
+                </button>
+                <button class="theme-btn" data-theme="fintech" aria-pressed="false" type="button">
+                    <span class="swatch" style="background:#059669"></span> Fintech dark
+                </button>
+                <button class="btn btn-torch" data-demo-start type="button" style="margin-left:auto">
+                    Play the walkthrough
+                </button>
+            </div>
+
+            <div class="mock-admin" data-splain="demo-app" aria-label="Demo admin application">
+                <div class="mock-top">
+                    <span class="mock-brand" data-demo-brand>Northwind<span class="dot-i">.</span></span>
+                    <input class="mock-search" data-splain="demo-search" placeholder="Search records…" aria-label="Search records">
+                </div>
+                <div class="mock-body">
+                    <nav class="mock-side" aria-label="Demo sections">
+                        <a href="#demo" class="on">Customers</a>
+                        <a href="#demo">Invoices</a>
+                        <a href="#demo">Reports</a>
+                        <a href="#demo">Settings</a>
+                    </nav>
+                    <div class="mock-main">
+                        <h3>Customers</h3>
+                        <div class="mock-toolbar">
+                            <button class="mock-new" data-splain="demo-new" type="button">New customer</button>
+                        </div>
+                        <table class="mock-table" data-splain="demo-table">
+                            <thead>
+                                <tr><th>Name</th><th>Plan</th><th>Status</th></tr>
+                            </thead>
+                            <tbody>
+                                <tr><td>Sable &amp; Co.</td><td>Growth</td><td><span class="pill">Active</span></td></tr>
+                                <tr><td>Marigold Labs</td><td>Starter</td><td><span class="pill">Active</span></td></tr>
+                                <tr><td>Fernwood Group</td><td>Enterprise</td><td><span class="pill">Trial</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <p class="demo-note">
+                No mock popovers, no video: this page loads Splain's shipped free-tier bundle,
+                and the demo app is just HTML wearing three sets of design tokens. The dot in
+                the corner is real too — it tours this very page. Want a real app?
+                <a href="https://lamplight-demo.laravel.cloud" target="_blank" rel="noopener">Lamplight
+                Supply Co.</a> runs on Laravel Cloud with its onboarding built in — spotlight
+                tours, a branching walkthrough, an onboarding checklist, and Privacy Mode (which
+                masks real records on screen while you record a tutorial — a presentation aid, not
+                a security guarantee).
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="receipts">
+    <div class="wrap">
+        <span class="eyebrow">receipts</span>
+        <h2>Every capability below is shipped and demo-able.</h2>
+
+        <div class="beats" data-splain="receipts">
+            <div class="beat">
+                <h3>Spotlights the real UI</h3>
+                <p>Guides advance when users actually complete the step — not when they click
+                "next" on faith. A failed validation doesn't fool it; a decision branches it.</p>
+            </div>
+            <div class="beat">
+                <h3>Follows across pages</h3>
+                <p>Finish a page's steps, click the highlighted nav link, and the guide resumes
+                on arrival. Hand-offs expire quietly instead of ambushing anyone later.</p>
+            </div>
+            <div class="beat">
+                <h3>Can't silently rot</h3>
+                <p><code>splain:check</code> simulates playback on every page before anything
+                ships — unreachable steps, dead ends, and broken hand-offs fail loudly. Drift is
+                when your code changes so a guide no longer matches the real UI; the drift gate
+                fails your CI — the automated checks that run before you merge code — when code
+                deletes an anchor (how a step points at a specific on-page element) that a guide
+                depends on.</p>
+            </div>
+            <div class="beat">
+                <h3>Drafted by <em>your</em> model</h3>
+                <p><code>splain:generate</code> reads your code and drafts guides through an
+                endpoint you configure: you point Splain at your own AI provider — your API key,
+                your servers, your call — so nothing phones home. Splain ships no key and no
+                default endpoint. Drafts land unpublished, flagged for review.</p>
+            </div>
+            <div class="beat">
+                <h3>Humans sign off before publishing</h3>
+                <p>The Studio — Splain's built-in visual, point-and-click editor for creating and
+                editing guides inside your app — flags every step the generator wasn't sure about;
+                you resolve them by clicking the real element on the real page. Publishing requires
+                zero errors, zero open flags, and a named sign-off that the guide reflects how the
+                work is <em>really</em> done. <em>The Studio and this attested-publish step ship in
+                <code>splain/pro</code> (a separate, proprietary package); even on the free tier,
+                only guides you mark as published are shown to your users.</em></p>
+            </div>
+            <div class="beat">
+                <h3>Onboarding you can see</h3>
+                <p>Tracks — ordered learning paths you assign to users — give new users a checklist
+                with a clear next step; server-side
+                progress (off by default) stores a pointer to your user — never a copy of
+                personal data — and powers an honest completion report.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="drift-proof">
+    <div class="wrap">
+        <span class="eyebrow">the-receipt</span>
+        <h2>Watch it catch the rot — guides that quietly stopped matching your UI.</h2>
+        <p class="support" style="color:var(--muted); max-width:44em;">
+            A guide anchors to <code>data-splain="product-name"</code>. Someone renames that
+            field in a refactor and doesn't notice the walkthrough now points at nothing. In a
+            SaaS overlay, users find out. Here, <strong>the build does</strong> — this is the
+            real, unedited output of <code>splain:check --drift</code> after exactly that change:
+        </p>
+        <pre class="terminal" aria-label="Terminal output of splain:check --drift"><code><span class="t-prompt">$</span> php artisan splain:check <span class="t-flag">--drift</span>
+
+ <span class="t-err">ERROR</span>  add-a-product v1 (published): anchor [data-splain="product-name"]
+        no longer exists in the code (rotted).
+ <span class="t-ok">INFO</span>   help-a-customer v1 (published): OK.
+ <span class="t-ok">INFO</span>   meet-your-customers v1 (published): OK.
+ <span class="t-ok">INFO</span>   welcome-to-lamplight v1 (published): OK.
+
+<span class="t-prompt">$</span> echo $?
+<span class="t-err">1</span>   <span class="t-comment"># non-zero — the CI job fails, the PR goes red, the guide never ships broken</span></code></pre>
+        <p class="code-caption">Captured live from the
+            <a href="https://lamplight-demo.laravel.cloud" target="_blank" rel="noopener">Lamplight demo</a>'s
+            own source. The <code>--drift</code> gate is free-tier — wire it into any CI in a few lines
+            (<a href="docs/ci.html">recipe</a>).</p>
+    </div>
+</section>
+
+<section id="honesty">
+    <div class="wrap">
+        <span class="eyebrow">honest-scope</span>
+        <h2>Splain says its own limits out loud.</h2>
+        <p class="support" style="color:var(--muted); max-width:44em;">
+            In the product, in the docs, and here. Honesty is the differentiator, so it gets a
+            component:
+        </p>
+        <div data-splain="honest-scope">
+        <div class="honest" style="margin-bottom:1rem;">
+            <b>Runs entirely inside your app — nothing calls out to us.</b> It's in-perimeter and
+            precisely scoped: the guidance your users see runs entirely on your own servers — no
+            third-party script, no external calls at runtime. Generation is the one deliberate
+            crossing: your code goes to the endpoint <em>you</em> configure. You own that crossing.
+        </div>
+        <div class="honest" style="margin-bottom:1rem;">
+            <b>Privacy Mode is a presentation aid, not a security control.</b> One toggle blurs
+            flagged fields and covers document scans so you can record tutorials with zero
+            post-production — but the data remains in the page. Never rely on it for security.
+        </div>
+        <div class="honest">
+            <b>Release pending.</b> Splain is in the proving stage: it runs in production-shaped
+            hosts and a public release is being prepared — but it is not on Packagist yet and the
+            license is still being finalized. What this site claims is what the code does today.
+        </div>
+        </div>
+    </div>
+</section>
+
+<section id="quickstart">
+    <div class="wrap">
+        <span class="eyebrow">quickstart</span>
+        <h2>The whole install, honestly.</h2>
+<pre data-splain="quickstart" tabindex="0"><code class="language-bash">composer require splain/splain        # release pending — see the note below
+php artisan migrate                   # migrations load automatically — nothing to publish
+php artisan filament:assets
+
+# then, on any Filament panel:
+#   ->plugin(SplainPlugin::make())
+
+php artisan splain:doctor             # verifies the install end to end</code></pre>
+        <p class="code-caption">
+            The Packagist release is pending license finalization — today Splain installs via a
+            private repository for early-access hosts.
+            <a href="https://github.com/letmesplain/.github/issues/new" rel="noopener">Ask about
+            early access</a> — it's one GitHub issue: tell us about your app and stack.
+        </p>
+    </div>
+</section>
+
+<section id="studio">
+    <div class="wrap">
+        <span class="eyebrow">the-studio-seen</span>
+        <h2>The Studio, seen.</h2>
+        <p class="support" style="color:var(--muted); max-width:44em;">
+            The pro tier isn't a roadmap slide. Here's the real publish loop — a flagged
+            guide, an edit on the live page, and the check that won't let it ship until a
+            human signs off — recorded from our own automated test environment:
+        </p>
+        <figure class="shot" style="margin:0 0 2rem; max-width:46rem;">
+            <div class="vid-toggle" role="group" aria-label="Choose how to watch the Studio film">
+                <button type="button" class="vid-mode is-on" data-mode="narrated" aria-pressed="true">&#128266; With narration</button>
+                <button type="button" class="vid-mode" data-mode="captioned" aria-pressed="false">Captioned &middot; silent</button>
+            </div>
+            <video id="studiovid" src="img/studio-narrated.mp4" poster="img/studio-narrated-poster.jpg"
+                   controls playsinline preload="none"
+                   width="1400" height="620"
+                   style="width:100%; height:auto; aspect-ratio:1400/620; border:1px solid var(--line); border-radius:.55rem; display:block; background:#141317;"
+                   aria-label="Narrated screen recording of the Splain Studio: a guide flagged for review, edited in design mode on the live page, and the sign-off-gated publish action, with a spoken walkthrough."></video>
+            <figcaption id="studiocap">The Studio publish loop, narrated by a real voice. ~40 seconds, sound on.</figcaption>
+        </figure>
+        <script>
+        (function () {
+            var v = document.getElementById('studiovid');
+            var cap = document.getElementById('studiocap');
+            if (!v) return;
+            var MODES = {
+                narrated:  { src: 'img/studio-narrated.mp4', muted: false, loop: false,
+                             cap: 'The Studio publish loop, narrated by a real voice. ~40 seconds, sound on.' },
+                captioned: { src: 'img/studio-loop.mp4', muted: true, loop: true,
+                             cap: 'The Studio publish loop, captioned. Sound off, ~30 seconds.' }
+            };
+            document.querySelectorAll('.vid-mode').forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    var m = MODES[btn.dataset.mode];
+                    if (!m || (v.currentSrc && v.currentSrc.indexOf(m.src) > -1)) return;
+                    v.pause();
+                    v.loop = m.loop; v.muted = m.muted;
+                    v.setAttribute('src', m.src);
+                    v.load();
+                    if (cap) cap.textContent = m.cap;
+                    document.querySelectorAll('.vid-mode').forEach(function (x) {
+                        var on = x === btn;
+                        x.classList.toggle('is-on', on);
+                        x.setAttribute('aria-pressed', on ? 'true' : 'false');
+                    });
+                    v.play().catch(function () {});  /* the click is a user gesture, so sound is allowed */
+                });
+            });
+        })();
+        </script>
+        <div class="shots">
+            <figure class="shot">
+                <img src="img/studio-design-mode.png" width="1440" height="900" loading="lazy"
+                     alt="Splain Studio design mode: a dark editing panel over a live admin page, with fields for the step's title, instruction, bubble position, and a Pick-on-page button for choosing what gets highlighted.">
+                <figcaption><b>Design mode</b> — edit a step on the live page. "Pick on
+                page" turns a click on the real element into a stable selector; you never
+                read the machine code.</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="img/studio-hub.png" width="1440" height="900" loading="lazy"
+                     alt="The Studio hub: a guides table showing genre, status, version, pages, a green 'clean' check badge, a needs-review count, and View / Design mode / Publish actions.">
+                <figcaption><b>The hub</b> — Splain's guide-management screen: every guide with its
+                live check result and review debt. Publishing is blocked until zero errors, zero
+                open flags, and a named sign-off.</figcaption>
+            </figure>
+            <figure class="shot">
+                <img src="img/studio-report.png" width="1440" height="900" loading="lazy"
+                     alt="The onboarding report page showing its default empty state: 'Progress recording is off' with instructions for opting in, and a note pointing at the docs for exactly what gets stored.">
+                <figcaption><b>The onboarding report</b> — shown here in its honest default
+                state: progress recording is <em>off</em> until you opt in, and the empty
+                state tells you exactly what would be stored.</figcaption>
+            </figure>
+        </div>
+    </div>
+</section>
+
+<section id="pricing">
+    <div class="wrap">
+        <span class="eyebrow">pricing-posture</span>
+        <h2>Planned pricing.</h2>
+        <p class="support" style="color:var(--muted); max-width:44em;">
+            The boundary is real (it's enforced in the package's architecture); the prices are
+            being decided. The posture: everything an individual developer needs is free —
+            teams pay for the organizational layer.
+        </p>
+        <div class="tiers">
+            <div class="tier">
+                <h3>Free</h3>
+                <p class="who">for every host, forever</p>
+                <ul>
+                    <li>The playback engine &amp; launcher</li>
+                    <li><code>splain:check</code> + the CI drift gate</li>
+                    <li>Privacy Mode</li>
+                    <li>Guides-as-code (export / import)</li>
+                    <li>Tracks &amp; the learner checklist</li>
+                    <li>Server-side progress recording</li>
+                    <li>AI generation — <code>splain:generate</code>, bring-your-own model, uncapped</li>
+                    <li><code>splain:make</code> — deterministic scaffold</li>
+                    <li><code>splain:suggest</code> — coverage discovery</li>
+                    <li><code>splain:doctor</code> + introspection</li>
+                </ul>
+            </div>
+            <div class="tier">
+                <h3>Pro</h3>
+                <p class="who">for teams — planned</p>
+                <ul>
+                    <li>The Studio: visual design mode on the live page</li>
+                    <li>Review inbox &amp; attested publishing sign-off</li>
+                    <li>Visual track builder &amp; assignment</li>
+                    <li>Onboarding completion report</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="origin" style="border-bottom:0;">
+    <div class="wrap">
+        <span class="eyebrow">proving-ground</span>
+        <h2>Proven where guidance is hardest.</h2>
+        <p class="support" style="color:var(--muted); max-width:44em;">
+            Splain has been a standalone package from day one — and it earns its claims against
+            the makers' own production staffing app: real workflows, real privacy stakes, real users
+            who need the walkthrough to be <em>right</em>. Every feature on this page shipped
+            only after playing end-to-end there.
+            <a href="about.html">The longer story&nbsp;→</a>
+        </p>
+        <div class="proof-quote" data-splain="dogfood-proof">
+            <span class="lead">Guidance that keeps the app honest.</span>
+            <p>We installed Splain on our own production Filament admin and wrote guides for its
+                core workflows. One guide documented that new records should show a
+                &ldquo;Prospect&rdquo; status badge. On review, the live screen showed it blank
+                &mdash; and the <strong>guide was right</strong>: a framework null-state quirk had
+                been silently hiding that status on thousands of records. The guide didn&rsquo;t
+                just describe the app; it caught the app drifting from what it was built to do.
+                Fixed the same afternoon.</p>
+            <cite>&mdash; from using Splain on our own product</cite>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-foot">
+    <div class="wrap">
+        <p class="wink">Powered by Splain — obviously.</p>
+        <p><a href="mailto:hello@letmesplain.dev">hello@letmesplain.dev</a></p>
+        <p>© 2026 LetMeSplain · <a href="docs/">Docs</a> · <a href="about.html">About</a> ·
+           <a href="https://github.com/letmesplain" rel="noopener">GitHub</a></p>
+    </div>
+</footer>
+
+<script src="vendor/splain.js"></script>
+<script src="vendor/standalone.js"></script>
+<script src="js/site.js"></script>
+
+</body>
+</html>
