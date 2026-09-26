@@ -1,4 +1,4 @@
-<!-- synced from splain@82a3c9b docs/privacy-mode.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@21f9096 docs/privacy-mode.md — edit THERE, then re-run bin/sync-docs.sh -->
 
 # Privacy Mode (the eye toggle)
 

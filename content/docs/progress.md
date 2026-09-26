@@ -1,4 +1,4 @@
-<!-- synced from splain@82a3c9b docs/progress.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@21f9096 docs/progress.md — edit THERE, then re-run bin/sync-docs.sh -->
 
 # Server-side progress — what is stored about your users
 

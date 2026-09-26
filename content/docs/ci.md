@@ -1,4 +1,4 @@
-<!-- synced from splain@82a3c9b docs/ci.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@21f9096 docs/ci.md — edit THERE, then re-run bin/sync-docs.sh -->
 
 # CI: catch broken guide anchors before they ship
 

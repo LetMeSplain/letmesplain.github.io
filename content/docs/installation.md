@@ -1,4 +1,4 @@
-<!-- synced from splain@82a3c9b docs/installation.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@21f9096 docs/installation.md — edit THERE, then re-run bin/sync-docs.sh -->
 
 # Installing Splain
 
@@ -16,9 +16,9 @@ helper dot, and explains every switch you can flip.
 composer require splain/splain
 ```
 
-**Not on Packagist yet.** Splain is release-pending while the license is
-finalized. Today it installs via a **private Composer repository for
-early-access hosts** — [ask for early access](https://github.com/LetMeSplain/.github/issues/new?template=early-access.yml)
+**Not on Packagist yet.** Splain is Apache-2.0 licensed and pre-release: we're
+finishing the product before a public release. Today it installs via a **private
+Composer repository for early-access hosts** — [ask for early access](https://github.com/LetMeSplain/.github/issues/new?template=early-access.yml)
 (one GitHub issue: your app and stack) and you'll get the repository line for
 your `composer.json` plus the `@dev` require. Want just a heads-up when the
 public release lands? [Subscribe to the release announcement](https://github.com/LetMeSplain/.github/issues/1).

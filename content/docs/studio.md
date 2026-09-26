@@ -1,4 +1,4 @@
-<!-- synced from splain@82a3c9b docs/studio.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@21f9096 docs/studio.md — edit THERE, then re-run bin/sync-docs.sh -->
 
 # The Studio
 

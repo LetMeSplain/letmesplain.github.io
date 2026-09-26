@@ -1,4 +1,4 @@
-<!-- synced from splain@82a3c9b docs/adapters.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@21f9096 docs/adapters.md — edit THERE, then re-run bin/sync-docs.sh -->
 
 # Splain adapters — architecture & expansion
 

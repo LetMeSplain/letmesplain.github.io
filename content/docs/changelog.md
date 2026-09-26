@@ -1,4 +1,4 @@
-<!-- synced from splain@82a3c9b CHANGELOG.md — edit THERE, then re-run bin/sync-docs.sh -->
+<!-- synced from splain@21f9096 CHANGELOG.md — edit THERE, then re-run bin/sync-docs.sh -->
 
 # Changelog
 
@@ -89,7 +89,7 @@ Studio's own tests live with the Studio, in the separate `splain/pro` package.)
 - Strict-CSP support: nonce propagation across every emitted/injected element
   (Laravel `Vite::useCspNonce()` picked up automatically), proven by a CI harness.
 - RTL hosts: the launcher chrome anchors with logical properties and mirrors
-  cleanly under `dir="rtl"` (browser-verified on all three engines).
+  cleanly under `dir="rtl"` (browser-verified on two engines, Chromium and WebKit).
 - Static analysis in CI: Larastan (level 6) + `tsc --noEmit`; browser e2e across
   chromium, mobile-chromium (touch), and webkit, incl. an axe-core WCAG AA audit.
 
