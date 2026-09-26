@@ -21,6 +21,7 @@ payloads. The pro bundle never ships here.
 npm install
 bin/sync-docs.sh     # pull docs + free bundles from ../splain (or SPLAIN_REPO=…)
 npm run serve        # build + serve at http://localhost:8377
+npm run check        # build + the Playwright checks (Chromium & WebKit) in tests/
 ```
 
 Content rules live in the package repo (`docs/website-brief.md`): the identity

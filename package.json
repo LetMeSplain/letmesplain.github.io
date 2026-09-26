@@ -4,9 +4,11 @@
     "type": "module",
     "scripts": {
         "build": "node build.mjs",
-        "serve": "npm run build && python3 -m http.server 8377 --directory dist"
+        "serve": "npm run build && python3 -m http.server 8377 --directory dist",
+        "check": "npm run build && playwright test"
     },
     "devDependencies": {
+        "@playwright/test": "1.61.1",
         "highlight.js": "^11.11.1",
         "marked": "^16.4.1"
     }
