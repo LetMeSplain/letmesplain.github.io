@@ -13,8 +13,9 @@ This manual is the same documentation that ships inside the package.
 3. [Authoring guides](authoring.md) — how guides are written, and the one trap that
    matters most: describing the workflow that's *really* used, not just what the
    interface allows.
-4. [splain:check](checking.md) — the validator that replays every guide before it
-   ships, and fails loudly instead of letting guidance rot.
+4. [splain:check](checking.md) — the validator that replays every guide's structure
+   before it ships, and with `--drift` fails when a guide's anchor marker disappears
+   from your code.
 
 **Then, as you need them:**
 
