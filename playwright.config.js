@@ -13,7 +13,7 @@ export default defineConfig({
         baseURL: 'http://localhost:8378',
     },
     webServer: {
-        command: 'python3 -m http.server 8378 --directory dist',
+        command: 'node tests/static-server.mjs',
         url: 'http://localhost:8378/',
         reuseExistingServer: true,
         stdout: 'ignore',
