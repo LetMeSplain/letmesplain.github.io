@@ -62,9 +62,9 @@ for (const entry of readdirSync('src')) {
     cpSync(`src/${entry}`, `dist/${entry}`, { recursive: true });
 }
 
-// The site's own scripts ship without comments or whitespace, and nothing else changes
-// (minify.mjs). Vendored bundles (src/vendor) are already minified. This runs before the
-// cache-busting hashes below, so they are hashes of what actually ships.
+// The site's own scripts ship without comments or whitespace (minify.mjs says exactly
+// what else esbuild re-prints). Vendored bundles (src/vendor) are already minified. This
+// runs before the cache-busting hashes below, so they are hashes of what actually ships.
 for (const name of readdirSync('src/js').filter((file) => file.endsWith('.js'))) {
     writeFileSync(`dist/js/${name}`, minifyScript(readFileSync(`src/js/${name}`, 'utf8')));
 }

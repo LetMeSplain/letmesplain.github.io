@@ -1,7 +1,9 @@
 // The build's script minifier, shared with its tests (tests/minify.spec.js). Whitespace
-// and comments go, and nothing else changes: no renaming, no syntax rewrites; the
+// and comments go. Names are never shortened and no syntax is rewritten for size; the
 // source is ES2020, so nothing is lowered, and UTF-8 text stays as written (so the
-// claims sweep still reads the built pages and scripts as a visitor meets them).
+// claims sweep still reads the built pages and scripts as a visitor meets them). What
+// esbuild keeps it re-prints in its own style, with the same values: double quotes,
+// short number forms (1000 → 1e3), adjacent string literals joined ('a' + 'b' → 'ab').
 import { transformSync } from 'esbuild';
 
 const OPTIONS = {
