@@ -1,12 +1,12 @@
-// Static build: copy src/ (the site's own scripts stripped of comments and whitespace),
-// render content/docs/*.md into the docs shell.
+// Static build: copy src/ (the site's own scripts, in files and inline, stripped of
+// comments and whitespace), render content/docs/*.md into the docs shell.
 // No framework, no client-side rendering — the identity is hand-authored and the
 // docs are RENDERED from package markdown (synced by bin/sync-docs.sh), never forked.
 import { cpSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { createHash } from 'node:crypto';
-import { transformSync } from 'esbuild';
 import hljs from 'highlight.js';
 import { Marked } from 'marked';
+import { minifyInlineScripts, minifyScript } from './minify.mjs';
 
 // Nav order IS information: the reading path a newcomer should take.
 const PAGES = [
@@ -62,21 +62,11 @@ for (const entry of readdirSync('src')) {
     cpSync(`src/${entry}`, `dist/${entry}`, { recursive: true });
 }
 
-// The site's own scripts ship without comments or whitespace, and nothing else changes:
-// no renaming, no syntax rewrites; the source is ES2020, so nothing is lowered, and UTF-8
-// text stays as written. Vendored bundles (src/vendor) are already minified. This runs
-// before the cache-busting hashes below, so they are hashes of what actually ships.
+// The site's own scripts ship without comments or whitespace, and nothing else changes
+// (minify.mjs). Vendored bundles (src/vendor) are already minified. This runs before the
+// cache-busting hashes below, so they are hashes of what actually ships.
 for (const name of readdirSync('src/js').filter((file) => file.endsWith('.js'))) {
-    const { code } = transformSync(readFileSync(`src/js/${name}`, 'utf8'), {
-        loader: 'js',
-        minifyWhitespace: true,
-        minifySyntax: false,
-        minifyIdentifiers: false,
-        legalComments: 'none',
-        charset: 'utf8',
-        target: 'es2020',
-    });
-    writeFileSync(`dist/js/${name}`, code);
+    writeFileSync(`dist/js/${name}`, minifyScript(readFileSync(`src/js/${name}`, 'utf8')));
 }
 
 const shell = readFileSync('src/templates/docs.html', 'utf8');
@@ -115,6 +105,16 @@ writeFileSync('dist/sitemap.xml',
         urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`);
 writeFileSync('dist/robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
+// Every built page's inline scripts get the same treatment; data blocks (JSON and the
+// like) are left as written. Also before the hashes: hero-demo.html is a hashed asset.
+const htmlFiles = [
+    ...readdirSync('dist').filter((f) => f.endsWith('.html')).map((f) => `dist/${f}`),
+    ...readdirSync('dist/docs').filter((f) => f.endsWith('.html')).map((f) => `dist/docs/${f}`),
+];
+for (const path of htmlFiles) {
+    writeFileSync(path, minifyInlineScripts(readFileSync(path, 'utf8')));
+}
+
 // Cache-busting: content-hash the versionable local assets and stamp every reference
 // to them in the built HTML with ?v=<hash>. A CSS/JS fix then changes the URL, so
 // browsers and the CDN fetch it immediately instead of serving a stale cached copy.
@@ -131,10 +131,6 @@ const bust = (html) => hashes.reduce(
     (acc, [asset, h]) => acc.replace(new RegExp(`(="[^"]*${asset.replace(/\./g, '\\.')})(")`, 'g'), `$1?v=${h}$2`),
     html,
 );
-const htmlFiles = [
-    ...readdirSync('dist').filter((f) => f.endsWith('.html')).map((f) => `dist/${f}`),
-    ...readdirSync('dist/docs').filter((f) => f.endsWith('.html')).map((f) => `dist/docs/${f}`),
-];
 for (const path of htmlFiles) {
     writeFileSync(path, bust(readFileSync(path, 'utf8')));
 }
