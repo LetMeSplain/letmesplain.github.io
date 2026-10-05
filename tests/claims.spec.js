@@ -18,6 +18,7 @@ const FORBIDDEN = [
     /can['’]t drift/i,
     /letting guidance rot/i,
     /licen[cs]e.{0,20}finali[sz]/i,
+    /(?:and|,) real users\b/i, // the makers' own "real users" claim; plain "real users" is fine in the synced docs
 ];
 
 const says = (text, claim) => (typeof claim === 'string' ? text.includes(claim) : claim.test(text));
